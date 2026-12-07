@@ -539,4 +539,7 @@ export const DoctorSettingsModal: React.FC<Props> = ({
             </button>
           </div>
         </div>
-
+       </div>
+      </div>
+      );
+      };
