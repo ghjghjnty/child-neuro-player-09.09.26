@@ -306,7 +306,7 @@ export function getDayStatus(currentDay: number, totalDays: 14 | 21): DayStatus 
     };
   }
   // 4-я неделя:
-  // Дни 22-27: Терапия (1-6 дни недели)
+    // Дни 22-27: Терапия (1-6 дни недели)
   if (currentDay >= 22 && currentDay <= 27) {
     const weekDay = currentDay - 21;
     return {
@@ -319,14 +319,27 @@ export function getDayStatus(currentDay: number, totalDays: 14 | 21): DayStatus 
       badgeBg: 'bg-white/15 text-white border-white/40',
     };
   }
-  // Период межкурсового отдыха (5 дней: 28-32)
-  if (currentDay >= 28 && currentDay <= 32) {
-    const postDay = currentDay - 27;
+  // Дни 28-29: 💤 Выходные (1-2 день отдыха)
+  if (currentDay === 28 || currentDay === 29) {
+    const restDay = currentDay - 27;
+    return {
+      dayNumber: currentDay,
+      dayType: 'WEEKEND',
+      title: `ДЕНЬ ${currentDay}`,
+      subtitle: `💤 Выходной (${restDay}-й день отдыха)`,
+      isLocked: true,
+      colorClass: 'text-orange-400',
+      badgeBg: 'bg-orange-950/60 text-orange-300 border-orange-500/50',
+    };
+  }
+  // Период межкурсового отдыха (3 дня: 30-32)
+  if (currentDay >= 30 && currentDay <= 32) {
+    const postDay = currentDay - 29;
     return {
       dayNumber: currentDay,
       dayType: 'POST_COURSE',
       title: `ДЕНЬ ${currentDay}`,
-      subtitle: `🌱 Межкурсовой отдых (${postDay} из 5)`,
+      subtitle: `🌱 Межкурсовой отдых (${postDay} из 3)`,
       isLocked: true,
       colorClass: 'text-emerald-400',
       badgeBg: 'bg-emerald-950/60 text-emerald-300 border-emerald-500/50',
