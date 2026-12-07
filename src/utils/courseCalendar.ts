@@ -305,8 +305,8 @@ export function getDayStatus(currentDay: number, totalDays: 14 | 21): DayStatus 
       badgeBg: 'bg-orange-950/60 text-orange-300 border-orange-500/50',
     };
   }
-  // 4-я неделя:
-    // Дни 22-27: Терапия (1-6 дни недели)
+    // 4-я неделя:
+  // Дни 22-27: Терапия (1-6 дни недели)
   if (currentDay >= 22 && currentDay <= 27) {
     const weekDay = currentDay - 21;
     return {
@@ -350,7 +350,7 @@ export function getDayStatus(currentDay: number, totalDays: 14 | 21): DayStatus 
     dayNumber: currentDay,
     dayType: 'POST_COURSE',
     title: 'КУРС ЗАВЕРШЁН',
-    subtitle: 'Все 21 день терапии и 5 дней отдыха пройдены',
+    subtitle: 'Все 21 день терапии и 3 дня отдыха пройдены',
     isLocked: true,
     colorClass: 'text-emerald-300',
     badgeBg: 'bg-emerald-950/70 text-emerald-300 border-emerald-400/60',
