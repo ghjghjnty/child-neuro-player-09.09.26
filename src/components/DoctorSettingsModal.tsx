@@ -502,34 +502,41 @@ export const DoctorSettingsModal: React.FC<Props> = ({
           </div>
         </div>
 
-        {/* Футер */}
+       {/* Футер */}
         <div
-          className={`px-5 py-3 border-t flex justify-end gap-2 transition-colors ${
+          className={`px-5 py-3 border-t flex items-center justify-between gap-2 transition-colors ${
             currentTheme === 'light'
               ? 'bg-[#f4f4f6] border-neutral-200'
               : 'bg-[#26262e] border-neutral-800'
           }`}
         >
-          <button
-            type="button"
-            onClick={onClose}
-            className={`px-4 py-2 rounded-xl text-xs font-medium transition cursor-pointer ${
-              currentTheme === 'light'
-                ? 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
-                : 'bg-neutral-800 text-neutral-400 hover:text-white hover:bg-neutral-700'
+          <span
+            className={`text-xs font-medium ${
+              currentTheme === 'light' ? 'text-neutral-500' : 'text-neutral-400'
             }`}
           >
-            Отмена
-          </button>
-          <button
-            type="button"
-            onClick={handleSaveCourse}
-            className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 flex items-center gap-1.5 transition shadow-lg shadow-emerald-950 cursor-pointer"
-          >
-            <Check className="w-4 h-4" /> Применить изменения
-          </button>
+            Артёмка 3.3.2
+          </span>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className={`px-4 py-2 rounded-xl text-xs font-medium transition cursor-pointer ${
+                currentTheme === 'light'
+                  ? 'bg-neutral-200 text-neutral-700 hover:bg-neutral-300'
+                  : 'bg-neutral-800 text-neutral-400 hover:text-white hover:bg-neutral-700'
+              }`}
+            >
+              Отмена
+            </button>
+            <button
+              type="button"
+              onClick={handleSaveCourse}
+              className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 flex items-center gap-1.5 transition cursor-pointer shadow-sm"
+            >
+              <Check className="w-4 h-4" /> Применить изменения
+            </button>
+          </div>
         </div>
-      </div>
-    </div>
-  );
-};
+
