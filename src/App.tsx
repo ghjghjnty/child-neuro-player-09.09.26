@@ -768,6 +768,14 @@ export default function App() {
         wakeUpFromSleepMode();
         return;
       }
+          // Дополнительная страховка для выходных дней (20-21, 28-29 и т.д.):
+    // если наступили новые терапевтические сутки (после 04:00), принудительно обновляем день
+    const incremented = autoIncrementCourseDayOn4Am(now, false);
+    if (incremented) {
+      setCourseConfig(incremented);
+      wakeUpFromSleepMode();
+      return;
+    }
 
       if (restEndTimeRef.current) {
         tickRestCountdown();
