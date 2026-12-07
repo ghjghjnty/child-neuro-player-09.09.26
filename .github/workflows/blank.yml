@@ -32,14 +32,15 @@ jobs:
 
     - name: Install Capacitor & Configure Android
       run: |
-        npm install @capacitor/core @capacitor/cli @capacitor/android
+        npm install @capacitor/core@^8.5.1 @capacitor/cli@^8.5.1 @capacitor/android@^8.5.1 --legacy-peer-deps
+
         rm -rf android
         npx cap init "Артёмка" "com.artemka.player" --web-dir=dist
         npx cap add android
 
     - name: Generate App Icons from Traffic Light Image
       run: |
-        npm install @capacitor/assets -D
+        npm install @capacitor/assets -D --legacy-peer-deps
         mkdir -p assets
         
         # Ищем вашу картинку светофора в репозитории
